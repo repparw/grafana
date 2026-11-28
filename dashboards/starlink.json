@@ -199,13 +199,14 @@
         },
         "targets": [
           {
-            "expr": "sum(increase(starlink_ping_stats_count_full_ping_drop{host=\"pi\"}[1h]))",
+            "expr": "sum_over_time(starlink_ping_stats_count_full_ping_drop{host=\"pi\"}[1h])",
             "interval": "",
             "legendFormat": "silent seconds",
             "refId": "A"
           }
         ],
-        "title": "Fully silent seconds (per hour)",
+        "description": "Estimated fully silent seconds from scrape windows ending in the past hour. The first window after an exporter restart can overlap an earlier window. Scrape gaps can delay or omit counts.",
+        "title": "Fully silent seconds (hourly estimate)",
         "type": "timeseries"
       },
       {
