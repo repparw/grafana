@@ -1,0 +1,405 @@
+{
+  "apiVersion": "dashboard.grafana.app/v1",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "starlink"
+  },
+  "spec": {
+    "annotations": {
+      "list": []
+    },
+    "panels": [
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "bps"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 0,
+          "y": 0
+        },
+        "id": 1,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "targets": [
+          {
+            "expr": "starlink_status_downlink_throughput_bps{host=\"pi\"}",
+            "interval": "",
+            "legendFormat": "downlink",
+            "refId": "A"
+          },
+          {
+            "expr": "starlink_status_uplink_throughput_bps{host=\"pi\"}",
+            "interval": "",
+            "legendFormat": "uplink",
+            "refId": "B"
+          }
+        ],
+        "title": "Throughput (dish estimate)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "ms"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 8,
+          "y": 0
+        },
+        "id": 2,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "targets": [
+          {
+            "expr": "starlink_status_pop_ping_latency_ms{host=\"pi\"}",
+            "interval": "",
+            "legendFormat": "POP latency",
+            "refId": "A"
+          }
+        ],
+        "title": "POP latency (ms)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "s"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 16,
+          "y": 0
+        },
+        "id": 3,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "targets": [
+          {
+            "expr": "starlink_status_uptime_seconds{host=\"pi\"}",
+            "interval": "",
+            "legendFormat": "dish uptime",
+            "refId": "A"
+          }
+        ],
+        "title": "Dish uptime (resets on dish reboot)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "max": 100,
+            "min": 0,
+            "unit": "percent"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 0,
+          "y": 8
+        },
+        "id": 4,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "targets": [
+          {
+            "expr": "100 * starlink_ping_stats_total_ping_drop{host=\"pi\"} / starlink_ping_stats_samples{host=\"pi\"}",
+            "interval": "",
+            "legendFormat": "dropped",
+            "refId": "A"
+          }
+        ],
+        "title": "Packet loss (% of 1 Hz samples since previous scrape)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "min": 0,
+            "unit": "s"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 8,
+          "y": 8
+        },
+        "id": 5,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "targets": [
+          {
+            "expr": "sum_over_time(starlink_ping_stats_count_full_ping_drop{host=\"pi\"}[1h])",
+            "interval": "",
+            "legendFormat": "silent seconds",
+            "refId": "A"
+          }
+        ],
+        "description": "Estimated fully silent seconds from scrape windows ending in the past hour. The first window after an exporter restart can overlap an earlier window. Scrape gaps can delay or omit counts.",
+        "title": "Fully silent seconds (hourly estimate)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "max": 1,
+            "min": 0,
+            "unit": "short"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 16,
+          "y": 8
+        },
+        "id": 6,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "targets": [
+          {
+            "expr": "starlink_status_state{host=\"pi\",state!=\"UNKNOWN\"} == 1",
+            "interval": "",
+            "legendFormat": "{{state}}",
+            "refId": "A"
+          }
+        ],
+        "title": "Dish state (1 = active)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "max": 100,
+            "min": 0,
+            "unit": "percent"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 0,
+          "y": 16
+        },
+        "id": 7,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "targets": [
+          {
+            "expr": "100 * starlink_status_fraction_obstructed{host=\"pi\"}",
+            "interval": "",
+            "legendFormat": "fraction obstructed",
+            "refId": "A"
+          }
+        ],
+        "title": "Obstruction (cumulative fraction)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "min": 0,
+            "unit": "watt"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 8,
+          "y": 16
+        },
+        "id": 8,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "targets": [
+          {
+            "expr": "starlink_power_latest_power{host=\"pi\"}",
+            "interval": "",
+            "legendFormat": "latest",
+            "refId": "A"
+          },
+          {
+            "expr": "starlink_power_mean_power{host=\"pi\"}",
+            "interval": "",
+            "legendFormat": "mean (window)",
+            "refId": "B"
+          },
+          {
+            "expr": "starlink_power_max_power{host=\"pi\"}",
+            "interval": "",
+            "legendFormat": "max (window)",
+            "refId": "C"
+          }
+        ],
+        "title": "Power draw (W, windowed by scrape gap)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "degree"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 16,
+          "y": 16
+        },
+        "id": 9,
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "targets": [
+          {
+            "expr": "starlink_status_direction_azimuth{host=\"pi\"}",
+            "interval": "",
+            "legendFormat": "azimuth",
+            "refId": "A"
+          },
+          {
+            "expr": "starlink_status_direction_elevation{host=\"pi\"}",
+            "interval": "",
+            "legendFormat": "elevation",
+            "refId": "B"
+          }
+        ],
+        "title": "Boresight alignment (deg)",
+        "type": "timeseries"
+      }
+    ],
+    "refresh": "1m",
+    "schemaVersion": 39,
+    "tags": [
+      "fleet",
+      "nixos"
+    ],
+    "templating": {
+      "list": []
+    },
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "timezone": "browser",
+    "title": "Starlink Mini (pi)",
+    "uid": "starlink"
+  }
+}
