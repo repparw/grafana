@@ -33,8 +33,11 @@ Cloud owns the alert rules and notification configuration; editing them does
 not require a NixOS deployment.
 
 The [headless reboot stuck alert specification](alerts/fleet-reboot-stuck.md)
-documents the 26-hour Pi/Epsilon rule. This file is **not** synchronized to
-Grafana Cloud: the rule must be created and verified in the Cloud UI or API.
+documents the 26-hour Pi/Epsilon rule. The
+[fleet coredump alert specification](alerts/fleet-coredump.md) documents the
+Loki rule that routes coredumps into the Hermes alert-triage receiver. These
+files are **not** synchronized to Grafana Cloud: rules must be created and
+verified in the Cloud UI or API.
 
 - Keep ordinary health alerts at **Keep Last State** for query errors and No Data.
   The separate **Cloud metrics query availability** alert reports datasource
